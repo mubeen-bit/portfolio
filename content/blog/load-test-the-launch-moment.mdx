@@ -1,0 +1,32 @@
+---
+title: "Load-test the launch moment, not the average day"
+description: "1,200 people hit the queue in two minutes. Here's how rehearsing that exact moment saved the launch."
+date: "2025-06-14"
+category: "Backend"
+tags: ["websockets", "redis", "load-testing", "production"]
+---
+
+Averages lie about launches. Our queue system would see a few hundred requests an hour on a normal day — and 1,200 people in the first two minutes of a popular event. Designing for the average would have meant failing at the only moment that mattered.
+
+## Finding the real bottleneck
+
+The first design wrote every queue position change to Postgres synchronously. Under scripted load, p99 join latency blew past two seconds at a third of expected traffic. The database wasn't slow; the *synchronous* part was the problem.
+
+## The fix: Redis in front, Postgres behind
+
+Live state moved to Redis, with Postgres as an async write-behind audit log. Position updates fanned out over pub/sub to WebSocket connections.
+
+```text
+join → Redis (source of truth, <5ms) → pub/sub → connected clients
+                └→ async → Postgres (audit log)
+```
+
+p99 join latency settled under 300ms at three times expected load.
+
+## Rehearse the failure, not just the load
+
+Before launch we killed Redis on purpose and rebuilt state from the audit log, with a stopwatch running. It took four minutes the first time and ninety seconds once we'd written the runbook. On launch night nothing failed — but we walked in knowing exactly what we'd do if it had.
+
+## The takeaway
+
+Ask what the worst two minutes of your system's life look like, then test *that*. Everything else is a rounding error.

@@ -1,0 +1,25 @@
+---
+title: "Boring technology, deliberate exceptions"
+description: "Why my default stack is intentionally unexciting — and how I decide when a project has earned something new."
+date: "2025-02-20"
+category: "Software Engineering"
+tags: ["architecture", "decisions", "postgres", "career"]
+---
+
+Every project gets a limited budget of novelty. Spend it on the problem, not the plumbing.
+
+## The default stack is a feature
+
+Postgres, TypeScript, Next.js, a managed platform. None of it will impress anyone at a meetup, and that's the point: I know the failure modes, the ecosystem has answers to every question, and future maintainers (including me, in a year) can pick it up cold.
+
+## When to make an exception
+
+I allow one deliberate exception per project, and it has to be *demanded by the problem*, not desired by the engineer. Real-time queue positions demanded Redis pub/sub. Grounded document Q&A demanded pgvector. In both cases the boring alternative was measured first and found wanting — the exception had receipts.
+
+## The question that decides it
+
+"If this choice goes wrong at 11pm, do I know what to do?" For boring technology the answer is yes, usually from memory. For the exciting choice the answer needs to be written down before it goes to production, or it doesn't go.
+
+## What this looks like on a CV
+
+Ironically, restraint reads as seniority. Anyone can list twelve frameworks. Explaining why you *didn't* use one — with the trade-off you weighed — is what senior engineers actually listen for.

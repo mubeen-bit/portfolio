@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------------
+   Design tokens
+   Light: off-white surface, near-black ink. Dark: near-black surface.
+   Blue is spent sparingly: links, the pipeline, one gradient word.
+--------------------------------------------------------------------------*/
+:root {
+  --surface: 250 250 249;         /* off-white */
+  --surface-raised: 255 255 255;
+  --ink: 23 23 26;
+  --ink-muted: 92 92 102;
+  --ink-faint: 148 148 158;
+  --line: 228 228 226;
+  --accent: 37 99 235;            /* modern blue */
+  --accent-soft: 219 234 254;
+}
+
+.dark {
+  --surface: 10 10 12;            /* near-black */
+  --surface-raised: 20 20 24;
+  --ink: 242 242 243;
+  --ink-muted: 161 161 170;
+  --ink-faint: 113 113 122;
+  --line: 39 39 45;
+  --accent: 96 165 250;
+  --accent-soft: 30 58 138;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection { background: rgb(var(--accent) / 0.18); }
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Gradient word — the one place blue gets loud */
+.gradient-word {
+  background: linear-gradient(100deg, rgb(37 99 235), rgb(14 165 233));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .gradient-word {
+  background: linear-gradient(100deg, rgb(96 165 250), rgb(56 189 248));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Mono eyebrow labels — the engineering thread through the whole site */
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.18em] text-accent;
+}
+
+/* Prose for blog + case studies */
+.prose-site { @apply text-[0.975rem] leading-7 text-ink-muted; }
+.prose-site h2 { @apply mt-10 mb-3 font-display text-xl font-semibold tracking-tight text-ink; }
+.prose-site h3 { @apply mt-8 mb-2 font-display text-lg font-semibold tracking-tight text-ink; }
+.prose-site p { @apply my-4; }
+.prose-site a { @apply text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent; }
+.prose-site ul { @apply my-4 list-disc pl-6 space-y-1.5; }
+.prose-site ol { @apply my-4 list-decimal pl-6 space-y-1.5; }
+.prose-site strong { @apply text-ink font-semibold; }
+.prose-site blockquote { @apply my-6 border-l-2 border-accent/50 pl-4 italic; }
+.prose-site code { @apply font-mono text-[0.85em] rounded bg-ink/5 px-1.5 py-0.5 text-ink dark:bg-white/10; }
+.prose-site pre { @apply my-6 overflow-x-auto rounded-xl border border-line bg-[#0d1117] p-4 text-[0.85rem] leading-6; }
+.prose-site pre code { @apply bg-transparent p-0 text-zinc-200; }
+.prose-site hr { @apply my-10 border-line; }
+
+/* Mermaid containers */
+.mermaid-card svg { max-width: 100%; height: auto; }

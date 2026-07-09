@@ -1,0 +1,33 @@
+---
+title: "Build the evaluation harness before you have opinions"
+description: "How a 40-paper test set changed every prompt decision I made — and why measuring beats vibes for LLM features."
+date: "2025-11-02"
+category: "AI"
+tags: ["llm", "evaluation", "rag", "production"]
+---
+
+Every LLM feature I've shipped went through the same arc: the first version feels magical, the second version feels random, and the third version is the one where you finally admit you need to measure things.
+
+## The problem with vibes
+
+When I was building grounded summarisation, I'd change a prompt, read three outputs, and decide it was "better". Then a user would upload a two-column PDF and the summary would confidently invent a methodology section. My review process had a sample size of three and a reviewer who wanted to believe.
+
+## What the harness looked like
+
+Nothing clever: 40 papers with facts I'd verified by hand, a script that ran the pipeline against all of them, and a scoring pass that checked whether known facts appeared and whether any claims lacked a source section.
+
+```python
+results = [run_pipeline(paper) for paper in test_set]
+score = grade(results, known_facts)
+print(f"grounded: {score.grounded:.0%}  hallucinated: {score.hallucinated:.0%}")
+```
+
+Total build time: one afternoon. Total decisions it changed: nearly all of them.
+
+## What it changed
+
+Retrieval strategy mattered more than prompt wording. Layout-aware sectioning cut hallucinated claims by roughly 60% in my set — a difference no amount of prompt polishing had achieved. I would never have known, because prompt changes *felt* bigger.
+
+## The rule I keep now
+
+Before forming an opinion about an LLM change, I ask: would this survive the harness? If I can't answer, the harness runs first. Measurement isn't the boring part of AI engineering — it's the part that makes the rest of it engineering.
